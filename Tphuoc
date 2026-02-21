@@ -1,0 +1,115 @@
+--========================
+--  IMgayHub UI (Demo)
+--========================
+
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+local PlayerGui = player:WaitForChild("PlayerGui")
+
+-- Xóa UI cũ nếu có
+if PlayerGui:FindFirstChild("ImgayHub") then
+    PlayerGui.ImgayHub:Destroy()
+end
+
+-- ScreenGui
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "ImgayHub"
+ScreenGui.Parent = PlayerGui
+ScreenGui.ResetOnSpawn = false
+
+-- Main Frame
+local Main = Instance.new("Frame")
+Main.Parent = ScreenGui
+Main.BackgroundColor3 = Color3.fromRGB(25,25,25)
+Main.Size = UDim2.new(0, 420, 0, 260)
+Main.Position = UDim2.new(0.5, -210, 0.5, -130)
+Main.BorderSizePixel = 0
+Main.Active = true
+Main.Draggable = true
+Main.Visible = false
+
+-- Corner
+Instance.new("UICorner", Main).CornerRadius = UDim.new(0,12)
+
+-- Header
+local Header = Instance.new("Frame", Main)
+Header.Size = UDim2.new(1,0,0,40)
+Header.BackgroundColor3 = Color3.fromRGB(35,35,35)
+Header.BorderSizePixel = 0
+Instance.new("UICorner", Header).CornerRadius = UDim.new(0,12)
+
+-- Title
+local Title = Instance.new("TextLabel", Header)
+Title.Size = UDim2.new(1,0,1,0)
+Title.BackgroundTransparency = 1
+Title.Text = "🔥 ImgayHub | Blox Fruits"
+Title.TextColor3 = Color3.fromRGB(255,255,255)
+Title.Font = Enum.Font.GothamBold
+Title.TextSize = 16
+
+-- Avatar Button
+local OpenBtn = Instance.new("ImageButton", ScreenGui)
+OpenBtn.Size = UDim2.new(0,80,0,80)
+OpenBtn.Position = UDim2.new(0,20,0.5,-40)
+OpenBtn.BackgroundColor3 = Color3.fromRGB(30,30,30)
+OpenBtn.BorderSizePixel = 0
+
+-- 👉 THAY ID ẢNH CỦA BẠN Ở ĐÂY
+OpenBtn.Image = "rbxassetid://PUT_IMAGE_ID_HERE"
+
+Instance.new("UICorner", OpenBtn).CornerRadius = UDim.new(1,0)
+
+-- Toggle UI
+OpenBtn.MouseButton1Click:Connect(function()
+    Main.Visible = not Main.Visible
+end)
+
+-- Nút chức năng
+local function CreateButton(text, posY)
+    local btn = Instance.new("TextButton", Main)
+    btn.Size = UDim2.new(0.9,0,0,36)
+    btn.Position = UDim2.new(0.05,0,0,posY)
+    btn.BackgroundColor3 = Color3.fromRGB(40,40,40)
+    btn.Text = text
+    btn.TextColor3 = Color3.fromRGB(255,255,255)
+    btn.Font = Enum.Font.Gotham
+    btn.TextSize = 14
+    btn.BorderSizePixel = 0
+    Instance.new("UICorner", btn).CornerRadius = UDim.new(0,8)
+    return btn
+end
+
+-- Buttons
+local AutoFarm = CreateButton("⚔️ Auto Farm (Demo)", 60)
+local Teleport = CreateButton("🌀 Teleport (Demo)", 110)
+local ESP = CreateButton("👁️ ESP (Demo)", 160)
+local Close = CreateButton("❌ Đóng Hub", 210)
+
+-- Notify function
+local function Notify(text)
+    game.StarterGui:SetCore("SendNotification", {
+        Title = "ImgayHub",
+        Text = text,
+        Duration = 3
+    })
+end
+
+-- Button actions
+AutoFarm.MouseButton1Click:Connect(function()
+    Notify("Auto Farm đang ở chế độ DEMO")
+end)
+
+Teleport.MouseButton1Click:Connect(function()
+    Notify("Teleport chỉ là demo UI")
+end)
+
+ESP.MouseButton1Click:Connect(function()
+    Notify("ESP demo – chưa có chức năng thật")
+end)
+
+Close.MouseButton1Click:Connect(function()
+    Main.Visible = false
+end)
+
+-- Thông báo khi load
+Notify("ImgayHub đã sẵn sàng!")
